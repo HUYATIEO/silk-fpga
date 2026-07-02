@@ -9,7 +9,7 @@ Mình sẽ cập nhật liên tục hướng dẫn trên kênh youtube này, hã
 **Hướng dẫn sử dụng remote lab chi tiết** **https://youtu.be/LHBFEBL-SCY?si=yojN_qBlLSJtHMKJ**
 
 Kho lưu trữ này hiện tại cung cấp hai môi trường làm việc độc lập được cấu hình tự động hoàn toàn bằng GitHub Actions:
-1. **`fgpga_design_hub`**: Các mã nguồn RTL và dự án mẫu trên Quartus, Vivado,... đi kèm các file cấu hình để nạp lên **Board vật lý** trên web remote lab.
+1. **`fgpga_design_hub/`**: Các mã nguồn RTL và dự án mẫu trên Quartus, Vivado,... đi kèm các file cấu hình để nạp lên **Board vật lý** trên web remote lab.
 2. **`remote_lab/`**: Biên dịch mã nguồn RTL thành file trung gian để nạp lên **Board ảo** trên web remote lab.
 3. **`projects/`**: Chạy luồng công cụ EDA mã nguồn mở để phân tích lỗi, vẽ sơ đồ nguyên lý, máy trạng thái, thống kê tài nguyên phần cứng, và chạy testbench cho các file dự án.
 
