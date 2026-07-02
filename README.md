@@ -6,15 +6,36 @@ Bạn không cần cài docker hay bất kì công cụ nào về laptop, chỉ 
 
 Mình sẽ cập nhật liên tục hướng dẫn trên kênh youtube này, hãy theo dõi để không bỏ lỡ nhe !!!!
 
-**Youtube Channel:** **https://www.youtube.com/@huyatieo** 
+**Hướng dẫn sử dụng remote lab chi tiết** **https://youtu.be/LHBFEBL-SCY?si=yojN_qBlLSJtHMKJ**
 
 Kho lưu trữ này hiện tại cung cấp hai môi trường làm việc độc lập được cấu hình tự động hoàn toàn bằng GitHub Actions:
-1. **`remote_lab/`**: Biên dịch mã nguồn RTL thành file trung gian để nạp lên Board ảo trên web remote lab.
-2. **`projects/`**: Chạy luồng công cụ EDA mã nguồn mở để phân tích lỗi, vẽ sơ đồ nguyên lý, máy trạng thái, thống kê tài nguyên phần cứng, và chạy testbench cho các file dự án.
+1. **`fgpga_design_hub**: Các mã nguồn RTL và dự án mẫu trên Quartus, Vivado,... đi kèm các file cấu hình để nạp lên **Board vật lý** trên web remote lab.
+2. **`remote_lab/`**: Biên dịch mã nguồn RTL thành file trung gian để nạp lên **Board ảo** trên web remote lab.
+3. **`projects/`**: Chạy luồng công cụ EDA mã nguồn mở để phân tích lỗi, vẽ sơ đồ nguyên lý, máy trạng thái, thống kê tài nguyên phần cứng, và chạy testbench cho các file dự án.
 
 ---
-
-## 1. Thư mục `remote_lab` (Mô phỏng Board Ảo trên Web)
+## 1. Thư mục `fpga_design_hub` (Cấu hình Board vật lý trên web)
+Các thiết kế trong thư mục này được tối ưu và mapping chân tín hiệu tương thích hoàn toàn với các board đang chạy live trên Silk FPGA Remote Lab, đồng thời cung cấp dự án mẫu cho các board dưới:
+* **DE10-Nano (Intel Cyclone V SoC)**
+* **Kria KV260 (AMD Zynq UltraScale+)**
+* **DE10-Lite (Intel MAX 10)**
+* **Spartan 3E (XC3S500E)**
+* **Sẽ tiếp tục cập nhật nhiều board hơn**
+### 📁 Cấu trúc thư mục
+```text
+fpga_design_hub/    # Thư mục chung chứa các dự án của nhiều loại fpga khác nhau
+├── de10_nano          # Thư mục dự án của board de10 nano
+ ├── vga_bouncing_logo # Thư mục dự án 1
+  ├── bitstream/          # Nơi chứa các file bitstream cấu hình sẵn, có thể nạp ngay lên board trên web.
+  ├── quartus/            # Nơi chứa các file cấu hình của tool Quartus, tải về và tuỳ chỉnh theo ý bạn.
+  ├── rtl/                # Nơi chứa toàn bộ file thiết kế (.v, .sv)
+  └── README.md           # Tóm tắt toàn bộ dự án.
+ ├── BNN                # Thư mục dự án 2
+ ├── AI_SoC             # Thư mục dự án n
+├── kria          # Thư mục dự án của board kria
+├── de10_lite     # Thư mục dự án của board de10 lite
+```
+## 2. Thư mục `remote_lab` (Mô phỏng Board ảo trên Web)
 
 Thư mục này chứa môi trường biên dịch tự động, giúp chuyển đổi mã RTL của bạn thành file 'silkfpga.js'. Sử dụng file này để cấu hình cho board ảo nhé.
 
@@ -43,7 +64,7 @@ Hệ thống nhận diện chế độ làm việc của bạn thông qua một 
 7. **Workflow chỉ chạy** khi phát hiện có sự thay đổi trong thư mục 'your_moudule'.
 ---
 
-## 2. Thư mục `projects` (Báo cáo RTL)
+## 3. Thư mục `projects` (Báo cáo RTL)
 
 Thư mục này hoạt động như một máy trạm EDA thu nhỏ chạy trên Cloud, tích hợp các bộ công cụ mã nguồn mở. Nhiệm vụ chính là phân tích, kiểm thử và trực quan hóa thiết kế phần cứng của bạn ngay khi push code mà không cần cài đặt rườm rà.
 
