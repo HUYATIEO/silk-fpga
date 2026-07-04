@@ -6,7 +6,8 @@ module fpga_top_vga(
       input              FPGA_CLK3_50,
 
       ///////// GPIO /////////
-      inout       [35:0] GPIO_0,
+	 //nut nhan va switch tren remotelab
+	  inout       [35:0] GPIO_0,  
       inout       [35:0] GPIO_1,
 
       ///////// HDMI /////////
@@ -24,13 +25,13 @@ module fpga_top_vga(
       output             HDMI_TX_VS,
 
       ///////// KEY /////////
-      input       [1:0]  KEY,
+      // input       [1:0]  KEY,
 
       ///////// LED /////////
-      output      [7:0]  LED,
+      output      [7:0]  LED
 
       ///////// SW /////////
-      input       [3:0]  SW
+      // input       [3:0]  SW
 );
 
 
@@ -51,10 +52,19 @@ wire [7:0] uio_oe;   // IOs: Enable path (active high: 0=input, 1=output)
 //=======================================================
 //  Structural coding
 //=======================================================
+///////////remote lab assignment////////////
+// Khai bao bien noi (wire) de thay the cho nut bam/cong tac
+wire [1:0] KEY;
+wire [3:0] SW;
+// Remote Lab dieu khien
+assign KEY[0] = GPIO_0[0]; 
+assign KEY[1] = GPIO_0[1];
+assign SW[0] = GPIO_0[2]; 
+assign SW[1] = GPIO_0[3]; 
+assign SW[2] = GPIO_0[4]; 
+assign SW[3] = GPIO_0[5]; 
+	
 // HDMI
-//assign HDMI_TX_D[23:16] = {uo_out[0], uo_out[4], 6'b0}; //red color
-//assign HDMI_TX_D[15:8] =  {uo_out[1], uo_out[5], 6'b0}; //green color
-//assign HDMI_TX_D[7:0] = {uo_out[2], uo_out[6], 6'b0};  //blue color
 
 assign HDMI_TX_D[23:16] = {uo_out[0], uo_out[4], {6{uo_out[0] | uo_out[4]}}}; // Red 
 assign HDMI_TX_D[15:8]  = {uo_out[1], uo_out[5], {6{uo_out[1] | uo_out[5]}}}; // Green 
@@ -64,7 +74,8 @@ assign HDMI_TX_VS = uo_out[3];
 assign HDMI_TX_CLK = ~clk_vga; //phase shift
 
 // Control Switch
-assign ui_in[1] = SW[1];
+	// dung SW[0] de reset SW[1] va SW[2] de dieu khien
+assign ui_in[1] = SW[1]; 
 assign ui_in[0] = SW[2];
 
 //clock for vga
